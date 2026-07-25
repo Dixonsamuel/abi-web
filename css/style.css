@@ -889,7 +889,7 @@ footer {
 }
 
 /* Very small phones: show a smaller banner and stack nav under it */
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   header {
     flex-direction: column;
     align-items: stretch;
@@ -904,13 +904,14 @@ footer {
 
   .header-banner {
     display: block;
-    max-width: 100%;
+    max-width: 240px;
     margin: 0 auto;
     flex: 0 0 auto;
   }
 
   .header-banner img {
-    height: 48px;
+    height: 40px;
+    width: auto;
   }
 
   /* Make nav static and visible below banner */
