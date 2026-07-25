@@ -888,50 +888,96 @@ footer {
   }
 }
 
-/* Very small phones: show a smaller banner and stack nav under it */
+/* Very small phones: show a smaller banner and use hamburger menu */
 @media (max-width: 520px) {
   header {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     padding: 12px 4%;
   }
 
   .header-brand {
     margin-left: 0;
-    justify-content: center;
-    padding: 6px 0;
+    justify-content: flex-start;
+    padding: 0;
   }
 
   .header-banner {
     display: block;
-    max-width: 240px;
-    margin: 0 auto;
+    max-width: 160px;
+    margin: 0;
     flex: 0 0 auto;
   }
 
   .header-banner img {
-    height: 40px;
+    height: 36px;
     width: auto;
   }
 
-  /* Make nav static and visible below banner */
-  nav {
-    position: static;
-    top: auto;
-    right: auto;
-    left: auto;
-    flex-direction: row;
-    justify-content: center;
-    gap: 12px;
-    padding: 8px 0;
-    background: transparent;
-    border-bottom: none;
-    max-height: none;
-    transition: none;
+  /* Keep hamburger visible and collapse nav */
+  .mobile-toggle {
+    display: block;
   }
 
-  .mobile-toggle {
+  nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 18px 4%;
+    background: rgba(255, 255, 255, 0.98);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    border-bottom: 1px solid rgba(20, 45, 76, 0.08);
+  }
+
+  nav.nav-open {
+    max-height: 520px;
+  }
+
+  nav a,
+  .dropbtn {
+    padding: 16px 0;
+    width: 100%;
+    border-top: 1px solid rgba(20, 45, 76, 0.08);
+  }
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border-top: 1px solid rgba(20, 45, 76, 0.08);
     display: none;
+    background: transparent;
+  }
+
+  .dropdown.open .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-menu a {
+    padding-left: 16px;
+  }
+
+  .hero,
+  .page-banner {
+    min-height: 520px;
+    padding-top: 100px;
+  }
+
+  .stats-grid,
+  .quick-links,
+  .gallery-section,
+  .contact-section,
+  .services-section,
+  .values-section,
+  .choose-abi,
+  .approach {
+    padding: 60px 5%;
   }
 
   .hero,
