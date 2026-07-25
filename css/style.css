@@ -887,3 +887,23 @@ footer {
     min-width: 100%;
   }
 }
+
+/* Very small phones: hide banner to save header space and tighten padding */
+@media (max-width: 420px) {
+  .header-banner {
+    display: none;
+  }
+
+  .header-brand {
+    margin-left: 0;
+  }
+
+  header {
+    padding: 12px 4%;
+  }
+
+  .hero,
+  .page-banner {
+    padding-top: 80px;
+  }
+}
